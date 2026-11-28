@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.ashfieldmedical.com.au/sitemap.xml
+Sitemap: https://henrynguyen8.github.io/ashfield-medical-centre/sitemap.xml

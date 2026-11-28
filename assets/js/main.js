@@ -37,16 +37,12 @@
       el.textContent = [a.street, [a.suburb, a.state, a.postcode].filter(Boolean).join(" ")].filter(Boolean).join(", ");
     });
     $all("[data-map]").forEach(function (el) {
-      if (C.mapQuery) {
-        el.setAttribute("src", "https://www.google.com/maps?q=" + encodeURIComponent(C.mapQuery) + "&output=embed");
-      }
+      if (C.mapQuery) el.setAttribute("src", "https://www.google.com/maps?q=" + encodeURIComponent(C.mapQuery) + "&output=embed");
     });
     $all("[data-directions]").forEach(function (el) {
       if (C.mapQuery) el.setAttribute("href", "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(C.mapQuery));
     });
     $all("[data-year]").forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
-
-    // Social links: hide if not configured
     $all("[data-social]").forEach(function (el) {
       var v = get("social." + el.getAttribute("data-social"));
       if (v) { el.setAttribute("href", v); } else { var li = el.closest("li"); (li || el).hidden = true; }
@@ -68,8 +64,7 @@
       var parts = new Intl.DateTimeFormat("en-AU", { timeZone: tz, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
       var o = {};
       parts.forEach(function (p) { o[p.type] = p.value; });
-      var day = (o.weekday || "").slice(0, 3).toLowerCase();
-      return { day: day, minutes: parseInt(o.hour, 10) * 60 + parseInt(o.minute, 10) };
+      return { day: (o.weekday || "").slice(0, 3).toLowerCase(), minutes: parseInt(o.hour, 10) * 60 + parseInt(o.minute, 10) };
     } catch (e) {
       var d = new Date();
       return { day: DAYS[(d.getDay() + 6) % 7], minutes: d.getHours() * 60 + d.getMinutes() };
@@ -77,8 +72,7 @@
   }
 
   function renderHoursTable(el) {
-    var key = el.getAttribute("data-hours") || "hours";
-    var hours = get(key);
+    var hours = get(el.getAttribute("data-hours") || "hours");
     if (!hours) return;
     var today = nowInZone().day;
     var tbody = document.createElement("tbody");
@@ -107,10 +101,8 @@
     var n = nowInZone();
     var slots = hours[n.day] || [];
     for (var i = 0; i < slots.length; i++) {
-      var s = toMin(slots[i][0]), e = toMin(slots[i][1]);
-      if (n.minutes >= s && n.minutes < e) return { open: true, text: "Open now · until " + fmt(slots[i][1]) };
+      if (n.minutes >= toMin(slots[i][0]) && n.minutes < toMin(slots[i][1])) return { open: true, text: "Open now · until " + fmt(slots[i][1]) };
     }
-    // find next opening
     var idx = DAYS.indexOf(n.day);
     for (var k = 0; k < 8; k++) {
       var d = DAYS[(idx + k) % 7];
@@ -241,6 +233,7 @@
       url: C.siteUrl,
       telephone: C.phoneHref,
       email: C.email,
+      logo: (C.siteUrl || "") + "assets/img/logo.svg",
       image: (C.siteUrl || "") + "assets/img/og-image.jpg",
       address: { "@type": "PostalAddress", streetAddress: a.street, addressLocality: a.suburb, addressRegion: a.state, postalCode: a.postcode, addressCountry: a.country },
       openingHoursSpecification: spec,
