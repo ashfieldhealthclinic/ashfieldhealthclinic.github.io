@@ -4,29 +4,29 @@
    shop links). No other file needs to change for these items.
    ========================================================= */
 window.SITE_CONFIG = {
-  clinicName: "Ashfield Medical Centre",
+  clinicName: "Ashfield Health Clinic",
   pharmacyName: "Ashfield Community Chemist",
 
   // Contact details — REPLACE the placeholders below before going live
-  phone: "(08) 9000 0000",
-  phoneHref: "+61890000000",
-  fax: "(08) 9000 0001",
-  email: "reception@ashfieldmedical.com.au",
+  phone: "(08) 6285 0980",
+  phoneHref: "+618962850980",
+  fax: "(08) 6285 0980",
+  email: "admin@ashfieldmedical.com.au",
 
   address: {
-    street: "[Street address]",
+    street: "1B Colstoun Road",
     suburb: "Ashfield",
     state: "WA",
     postcode: "6054",
     country: "AU"
   },
   // Text used for the embedded Google Map (no API key required)
-  mapQuery: "Ashfield WA 6054",
+  mapQuery: "1B Colstoun Road, Ashfield, WA, 6054",
 
   pharmacy: {
-    phone: "(08) 9000 0002",
-    phoneHref: "+61890000002",
-    email: "pharmacy@ashfieldmedical.com.au",
+    phone: "(08) 6161 9958",
+    phoneHref: "+61861619958",
+    email: "admin@ashfieldmedical.com.au",
     note: "Located next to the medical centre"
   },
 
@@ -64,7 +64,7 @@ window.SITE_CONFIG = {
   timeZone: "Australia/Perth",
 
   // Public site URL — used for structured data
-  siteUrl: "https://henrynguyen8.github.io/ashfield-medical-centre/",
+  siteUrl: "https://ashfieldhealthclinic.github.io",
 
   social: {
     facebook: "",

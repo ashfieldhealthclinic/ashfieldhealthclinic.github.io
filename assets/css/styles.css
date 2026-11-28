@@ -2,6 +2,21 @@
    Ashfield Medical Centre — main stylesheet
    No external fonts or frameworks. Mobile-first.
    ========================================================= */
+/* Source Sans 3 — free alternative to Myriad Pro (SIL Open Font License) */
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3-Upright.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3-Italic.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
 
 :root {
   /* ---- Brand palette (taken from the logo) ----
@@ -34,8 +49,8 @@
   --shadow-sm: 0 1px 2px rgba(11, 55, 104, .06), 0 2px 8px rgba(11, 55, 104, .05);
   --shadow: 0 10px 30px rgba(11, 55, 104, .10);
 
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --font-sans: "Source Sans 3", "Myriad Pro", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --font-serif: "Source Sans 3", "Myriad Pro", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
 
   --wrap: 1180px;
   --gutter: clamp(1rem, 4vw, 2rem);
