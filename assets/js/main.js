@@ -245,9 +245,25 @@
     s.textContent = JSON.stringify(data);
     document.head.appendChild(s);
   }
-
+  
+  /* ---------- Hide team cards that still have placeholder names ---------- */
+  function hidePlaceholderCards() {
+    $all(".person").forEach(function (card) {
+      var name = card.querySelector("h3");
+      if (name && name.textContent.indexOf("[Name]") !== -1) card.hidden = true;
+    });
+    $all(".team-grid").forEach(function (grid) {
+      var anyVisible = $all(".person", grid).some(function (c) { return !c.hidden; });
+      if (!anyVisible) {
+        var section = grid.closest("section");
+        if (section) section.hidden = true;
+      }
+    });
+  }
+  
   function init() {
     applyConfig();
+    hidePlaceholderCards();
     $all("[data-hours]").forEach(renderHoursTable);
     renderStatus();
     setInterval(renderStatus, 60000);
