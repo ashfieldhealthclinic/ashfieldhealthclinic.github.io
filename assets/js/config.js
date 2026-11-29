@@ -43,8 +43,8 @@ window.SITE_CONFIG = {
   // Online pharmacy store
   pharmacyUrl: "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-ashfield?utm_source=google-business&utm_medium=website-button&utm_campaign=twc-ashfield",
   
-  // Online store (Shopify) — general health and wellness products only
-  shopUrl: "https://ashfieldhealthclinic.myshopify.com/",
+  // Online store (Square) — general health and wellness products only
+  shopUrl: "https://ashfieldhealthclinic.square.site/",
 
   // Opening hours, 24h format, Perth time. Empty array = closed.
   hours: {
