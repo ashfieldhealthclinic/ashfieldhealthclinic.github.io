@@ -323,3 +323,7 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-co
 }
 
 .person[hidden], section[hidden] { display: none !important; }
+.person .interests-label { font-weight: 600; color: var(--green-900); margin: .25rem 0 .35rem; font-size: .95rem; }
+.person .interests { list-style: none; padding: 0; margin: 0 0 1rem; font-size: .93rem; color: var(--ink-700); }
+.person .interests li { position: relative; padding-left: 1.1rem; margin-bottom: .2rem; line-height: 1.4; }
+.person .interests li::before { content: ""; position: absolute; left: 0; top: .5em; width: .45rem; height: .45rem; border-radius: 50%; background: var(--green-600); }
