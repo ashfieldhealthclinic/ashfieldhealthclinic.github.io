@@ -11,7 +11,7 @@ window.SITE_CONFIG = {
   phone: "(08) 6285 0980",
   phoneHref: "+618962850980",
   fax: "(08) 6285 0980",
-  email: "admin@ashfieldmedical.com.au",
+  email: "admin@ashfieldhealth.com.au",
 
   address: {
     street: "1B Colstoun Road",
@@ -26,20 +26,23 @@ window.SITE_CONFIG = {
   pharmacy: {
     phone: "(08) 6161 9958",
     phoneHref: "+61861619958",
-    email: "admin@ashfieldmedical.com.au",
-    note: "Located next to the medical centre"
+    email: "ashfield@terrywhitechemmart.com.au",
+    note: "Located next to the medical health clinic"
   },
 
   // HotDoc
   // clinicUrl: your public HotDoc clinic page (used by every "Book" button)
   // embedUrl:  optional booking-widget URL supplied by HotDoc. Leave "" to show buttons only.
   hotdoc: {
-    clinicUrl: "https://www.hotdoc.com.au/",
-    embedUrl: ""
+    clinicUrl: "https://www.hotdoc.com.au/medical-centres/ashfield-WA-6054/ashfield-health/doctors",
+    embedUrl: "https://www.hotdoc.com.au/medical-centres/ashfield-WA-6054/ashfield-health/doctors"
   },
 
+  // Online pharmacy store
+  pharmacyUrl: "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-ashfield?utm_source=google-business&utm_medium=website-button&utm_campaign=twc-ashfield",
+  
   // Online store (Shopify) — general health and wellness products only
-  shopUrl: "https://your-store.myshopify.com",
+  shopUrl: "https://terrywhitechemmart.com.au/",
 
   // Opening hours, 24h format, Perth time. Empty array = closed.
   hours: {
