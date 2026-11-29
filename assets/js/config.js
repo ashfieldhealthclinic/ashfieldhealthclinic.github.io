@@ -5,7 +5,7 @@
    ========================================================= */
 window.SITE_CONFIG = {
   clinicName: "Ashfield Health Clinic",
-  pharmacyName: "Terry While Chemart Ashfield",
+  pharmacyName: "Terry White Chemart Ashfield",
 
   // Contact details — REPLACE the placeholders below before going live
   phone: "(08) 6285 0980",
