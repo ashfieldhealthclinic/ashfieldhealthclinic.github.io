@@ -5,7 +5,7 @@
    ========================================================= */
 window.SITE_CONFIG = {
   clinicName: "Ashfield Health Clinic",
-  pharmacyName: "Ashfield Community Chemist",
+  pharmacyName: "Terry While Chemart Ashfield",
 
   // Contact details — REPLACE the placeholders below before going live
   phone: "(08) 6285 0980",
@@ -43,8 +43,8 @@ window.SITE_CONFIG = {
   // Online pharmacy store
   pharmacyUrl: "https://terrywhitechemmart.com.au/stores/terrywhite-chemmart-ashfield?utm_source=google-business&utm_medium=website-button&utm_campaign=twc-ashfield",
   
-  // Online store — general health and wellness products only
-  shopUrl: "https://ashfieldhealthclinic.square.site/",
+  // Online store (Shopify) — general health and wellness products only
+  shopUrl: "https://ashfieldhealthclinic.myshopify.com/",
 
   // Opening hours, 24h format, Perth time. Empty array = closed.
   hours: {
@@ -69,7 +69,7 @@ window.SITE_CONFIG = {
   timeZone: "Australia/Perth",
 
   // Public site URL — used for structured data
-  siteUrl: "https://ashfieldhealthclinic.com.au/",
+  siteUrl: "https://www.ashfieldhealthclinic.com.au",
 
   social: {
     facebook: "",
