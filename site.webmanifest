@@ -1,6 +1,6 @@
 {
-  "name": "Ashfield Medical Centre",
-  "short_name": "Ashfield Medical",
+  "name": "Ashfield Health Clinic",
+  "short_name": "Ashfield Health",
   "start_url": "./index.html",
   "display": "browser",
   "background_color": "#ffffff",
