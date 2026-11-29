@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.ashfieldhealthclinic.com.au/sitemap.xml
+Sitemap: https://ashfieldhealthclinic.com.au/sitemap.xml
