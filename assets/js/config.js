@@ -69,7 +69,7 @@ window.SITE_CONFIG = {
   timeZone: "Australia/Perth",
 
   // Public site URL — used for structured data
-  siteUrl: "https://www.ashfieldhealthclinic.com.au",
+  siteUrl: "https://ashfieldhealthclinic.com.au",
 
   social: {
     facebook: "",
