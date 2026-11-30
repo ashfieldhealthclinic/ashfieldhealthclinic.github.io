@@ -429,6 +429,30 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-co
   }
 }
 
+/* ---------- Home hero: Online store button ---------- */
+/* Measure the width of the hero's text column */
+.hero .wrap > div:first-child {
+  container: hero-text / inline-size;
+}
+
+/* Default: text only, same as "View services" */
+.btn-store svg { display: none; }
+
+/* When the text column is too narrow for three text buttons: round icon button */
+@container hero-text (max-width: 480px) {
+  .btn-store {
+    width: 56px; height: 56px; min-height: 56px;
+    padding: 0; border-radius: 50%; flex: none;
+  }
+  .btn-store svg { display: block; width: 26px; height: 26px; }
+  .btn-store .btn-store-label {   /* hidden on screen, still read by screen readers */
+    position: absolute; width: 1px; height: 1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .hero .btn-row { align-items: center; }
+  .hero .btn-row .btn:not(.btn-store) { padding-left: 1rem; padding-right: 1rem; }
+}
+
 /* ---------- Home page service cards: top bar swipe on hover ---------- */
 a.card {
   position: relative;
