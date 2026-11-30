@@ -402,3 +402,87 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-co
   .store-fab, .store-fab.is-visible { transform: none; }
 }
 @media print { .store-fab { display: none; } }
+
+/* ---------- Ken Burns zoom on image hover ---------- */
+.hero-media,
+.split-media {
+  overflow: hidden;
+  isolation: isolate;   /* keeps the rounded corners clean while zooming (Safari) */
+}
+.hero-media img,
+.split-media img {
+  transform: scale(1) translate(0, 0);
+  transform-origin: center;
+  transition: transform 1.2s ease;   /* speed when the mouse leaves */
+  will-change: transform;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* Slow zoom and drift while hovering */
+  .hero-media:hover img,
+  .split-media:hover img {
+    transform: scale(1.12) translate(-2%, -1.5%);
+    transition: transform 6s ease-out;   /* speed of the zoom */
+  }
+  /* Drift the other way on mirrored sections, for variety */
+  .split.reverse .split-media:hover img {
+    transform: scale(1.12) translate(2%, -1.5%);
+  }
+}
+
+/* ---------- Home page service cards: top bar swipe on hover ---------- */
+a.card {
+  position: relative;
+  overflow: hidden;   /* keeps the bar inside the rounded corners */
+}
+a.card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--green-700), var(--green-600));
+  transform: scaleX(0);
+  transform-origin: left;    /* grows from the left and shrinks back to the left */
+  transition: transform .4s cubic-bezier(.65, 0, .35, 1);
+}
+a.card:hover::before,
+a.card:focus-visible::before {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  a.card::before { transition: none; }
+}
+
+/* ---------- Static cards: staggered reveal on scroll ---------- */
+.reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .55s ease, transform .55s cubic-bezier(.22, 1, .36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-ready .reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- Steps inside a two-column section: stack vertically ---------- */
+.split .steps {
+  grid-template-columns: 1fr;
+  gap: .9rem;
+}
+.split .steps li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1rem;
+  align-items: start;
+  padding: 1.1rem 1.25rem;
+}
+.split .steps li::before {
+  grid-row: span 2;      /* number sits beside the heading and text */
+  margin-bottom: 0;
+}
+.split .steps h3 {
+  margin-bottom: .25rem;
+}
