@@ -261,6 +261,29 @@
     });
   }
   
+  /* ---------- Online store FAB (shows once the store button scrolls under the header) ---------- */
+  function initStoreFab() {
+    var fab = document.getElementById("store-fab");
+    var target = document.getElementById("store-btn");
+    if (!fab) return;
+    if (!target) { fab.classList.add("is-visible"); return; }
+    var header = document.querySelector(".site-header");
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+      var hidden = target.getBoundingClientRect().bottom <= headerBottom;
+      fab.classList.toggle("is-visible", hidden);
+    }
+    function onScroll() {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    window.addEventListener("pageshow", update);
+    update();
+  }
+  
   function init() {
     applyConfig();
     hidePlaceholderCards();
@@ -269,6 +292,7 @@
     setInterval(renderStatus, 60000);
     initNav();
     initBooking();
+    initStoreFab();
     initServiceSearch();
     initSectionNav();
     injectSchema();
