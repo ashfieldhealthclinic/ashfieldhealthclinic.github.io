@@ -284,6 +284,27 @@
     update();
   }
   
+    /* ---------- Static cards: staggered reveal on scroll ---------- */
+  function initReveal() {
+    if (!("IntersectionObserver" in window)) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var items = $all(".steps li, .service-item, .person, article.card, div.card");
+    if (!items.length) return;
+    items.forEach(function (el) {
+      var siblings = $all(":scope > *", el.parentNode);
+      var index = Math.min(siblings.indexOf(el), 5);
+      el.classList.add("reveal");
+      el.style.setProperty("--reveal-delay", (index * 90) + "ms");
+    });
+    document.documentElement.classList.add("reveal-ready");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("is-revealed"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+    items.forEach(function (el) { io.observe(el); });
+  }
+  
   function init() {
     applyConfig();
     hidePlaceholderCards();
@@ -292,6 +313,7 @@
     setInterval(renderStatus, 60000);
     initNav();
     initBooking();
+    initReveal();
     initStoreFab();
     initServiceSearch();
     initSectionNav();
