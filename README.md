@@ -1,9 +1,9 @@
-# Ashfield Medical Centre website
+# Ashfield Health Clinic website
 
 Static multi-page site (HTML, CSS, plain JavaScript) for GitHub Pages. No build step, cookies or tracking.
 
 ## Update your details
-Edit `assets/js/config.js` for phone numbers, email, address, map, opening hours, HotDoc link and Shopify link.
+Edit `assets/js/config.js` for phone numbers, email, address, map, opening hours, HotDoc link and Square link.
 Replace `[Name]` placeholders in `our-team.html`.
 
 ## Change the brand colours
@@ -31,6 +31,6 @@ Change a value there and the whole site updates.
 3. If `.nojekyll` did not upload, create it with Add file > Create new file.
 
 ## Compliance
-- Do not name, picture or describe medicinal cannabis anywhere on the site or the Shopify store (TGA advertising rules).
+- Do not name, picture or describe medicinal cannabis anywhere on the site or the Square store (TGA advertising rules).
 - No patient testimonials about clinical care (Ahpra).
 - Photography was generated with Microsoft Copilot. Replace with real photos when available.
