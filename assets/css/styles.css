@@ -328,6 +328,14 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-co
 .person .interests li { position: relative; padding-left: 1.1rem; margin-bottom: .2rem; line-height: 1.4; }
 .person .interests li::before { content: ""; position: absolute; left: 0; top: .5em; width: .45rem; height: .45rem; border-radius: 50%; background: var(--green-600); }
 
+/* ---------- Hero text: full width when the hero is one column ---------- */
+@media (max-width: 899px) {
+  .hero p.lead,
+  .page-hero p.lead {
+    max-width: none;
+  }
+}
+
 /* ---------- Online store floating button ---------- */
 .store-fab {
   position: fixed;
