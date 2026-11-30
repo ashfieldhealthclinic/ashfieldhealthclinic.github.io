@@ -327,3 +327,78 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-co
 .person .interests { list-style: none; padding: 0; margin: 0 0 1rem; font-size: .93rem; color: var(--ink-700); }
 .person .interests li { position: relative; padding-left: 1.1rem; margin-bottom: .2rem; line-height: 1.4; }
 .person .interests li::before { content: ""; position: absolute; left: 0; top: .5em; width: .45rem; height: .45rem; border-radius: 50%; background: var(--green-600); }
+
+/* ---------- Online store floating button ---------- */
+.store-fab {
+  position: fixed;
+  right: 2rem;                                          /* moved left */
+  bottom: calc(2.5rem + env(safe-area-inset-bottom));  /* moved up */
+  z-index: 95; width: 56px; height: 56px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--clay-600); color: #fff;
+  transform-origin: center;
+  /* Hidden: shrunk into the background */
+  opacity: 0; visibility: hidden;
+  transform: scale(.2);
+  box-shadow: 0 0 0 rgba(11, 55, 104, 0);
+  transition: transform .22s cubic-bezier(.55, 0, 1, .45),
+              opacity .18s ease-in .04s,
+              box-shadow .22s ease-in,
+              visibility 0s linear .22s;
+}
+.store-fab.is-visible {
+  /* Visible: expanded into the foreground */
+  opacity: 1; visibility: visible;
+  transform: scale(1);
+  box-shadow: 0 10px 24px rgba(11, 55, 104, .32), 0 3px 8px rgba(11, 55, 104, .18);
+  transition: transform .32s cubic-bezier(.34, 1.56, .64, 1),
+              opacity .16s ease-out,
+              box-shadow .32s ease-out,
+              visibility 0s;
+}
+.store-fab.is-visible:hover { background: var(--clay-700); color: #fff; transform: scale(1.06); }
+.store-fab.is-visible:active { transform: scale(.96); }
+.store-fab svg { width: 26px; height: 26px; }
+
+/* ---- Hover bubble ---- */
+.store-fab::after,
+.store-fab::before {
+  position: absolute; top: 50%;
+  opacity: 0; pointer-events: none;
+  transition: opacity .15s ease, transform .15s ease;
+}
+/* Bubble */
+.store-fab::after {
+  content: attr(data-tooltip);
+  right: calc(100% + 14px);
+  transform: translate(6px, -50%);
+  white-space: nowrap;
+  background: var(--green-900); color: #fff;
+  font: 600 .9rem/1.2 var(--font-sans);
+  padding: .55rem .85rem; border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(11, 55, 104, .25);
+}
+/* Arrow pointing at the button */
+.store-fab::before {
+  content: "";
+  right: calc(100% + 8px);
+  transform: translate(6px, -50%);
+  border: 6px solid transparent;
+  border-left-color: var(--green-900);
+}
+@media (hover: hover) {
+  .store-fab.is-visible:hover::after,
+  .store-fab.is-visible:hover::before { opacity: 1; transform: translate(0, -50%); }
+}
+.store-fab.is-visible:focus-visible::after,
+.store-fab.is-visible:focus-visible::before { opacity: 1; transform: translate(0, -50%); }
+
+/* Phones: sit above the Call / Book bar */
+@media (max-width: 759px) {
+  .store-fab { right: 1.5rem; bottom: calc(84px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .store-fab, .store-fab.is-visible, .store-fab::after, .store-fab::before { transition: opacity .15s linear, visibility 0s; }
+  .store-fab, .store-fab.is-visible { transform: none; }
+}
+@media print { .store-fab { display: none; } }
