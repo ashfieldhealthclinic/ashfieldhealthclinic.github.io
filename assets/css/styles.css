@@ -439,7 +439,8 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-co
 
 /* ---------- Home hero: Online store button ---------- */
 /* Measure the width of the hero's text column */
-.hero .wrap > div:first-child {
+.hero .wrap > div:first-child,
+.page-hero .wrap > div:first-child {
   container: hero-text / inline-size;
 }
 
@@ -522,12 +523,6 @@ a.card:focus-visible::before {
 /* ---------- Top bar on phones ---------- */
 @media (max-width: 600px) {
   .topbar .emergency { display: none; }
-}
-
-/* ---------- Page hero: call button collapses to a phone icon ---------- */
-/* Measure the width of the hero's text column (Pharmacy, Dispensary, etc.) */
-.page-hero .wrap > div:first-child {
-  container: page-hero-text / inline-size;
 }
 
 /* Default: normal text button, icon hidden */
