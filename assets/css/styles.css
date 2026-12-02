@@ -523,3 +523,26 @@ a.card:focus-visible::before {
 @media (max-width: 600px) {
   .topbar .emergency { display: none; }
 }
+
+/* ---------- Page hero: call button collapses to a phone icon ---------- */
+/* Measure the width of the hero's text column (Pharmacy, Dispensary, etc.) */
+.page-hero .wrap > div:first-child {
+  container: page-hero-text / inline-size;
+}
+
+/* Default: normal text button, icon hidden */
+.btn-call svg { display: none; }
+
+/* Narrow text column (phones, or the two-column hero on small laptops): round icon */
+@container page-hero-text (max-width: 520px) {
+  .btn-call {
+    width: 56px; height: 56px; min-height: 56px;
+    padding: 0; border-radius: 50%; flex: none;
+  }
+  .btn-call svg { display: block; width: 25px; height: 25px; }
+  .btn-call .btn-call-label {   /* hidden on screen, still read by screen readers */
+    position: absolute; width: 1px; height: 1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .page-hero .btn-row { align-items: center; }
+}
