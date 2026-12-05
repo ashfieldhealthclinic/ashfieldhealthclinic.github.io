@@ -264,6 +264,10 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-co
 .notice-info { background: var(--sage-100); border-color: var(--sage-200); }
 .notice p:last-child { margin-bottom: 0; }
 
+/* ---------- Outlined Notices ---------- */
+.notice-outline { background: #fff; border: 1px solid var(--line); border-radius: var(--radius);}
+.notice-outline strong { color: var(--green-900); }
+
 /* ---------- FAQ ---------- */
 .faq details { border: 1px solid var(--line); border-radius: var(--radius); background: #fff; margin-bottom: .75rem; }
 .faq summary { cursor: pointer; padding: 1.05rem 1.25rem; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
