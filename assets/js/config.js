@@ -11,7 +11,7 @@ window.SITE_CONFIG = {
   phone: "(08) 6285 0980",
   phoneHref: "+618962850980",
   fax: "(08) 6285 0980",
-  email: "admin@ashfieldhealth.com.au",
+  email: "admin@ashfieldhealthclinic.com.au",
   businessName: "Ashfield Health Pty Ltd",
   businessNo: "ABN: 87 701 949 402",
 
